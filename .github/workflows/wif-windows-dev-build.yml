@@ -1,0 +1,26 @@
+name: WIF on a Windows dev build
+
+on:
+  push:
+    branches: [spike/wif-windows-dev-build]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./spike/wif-windows.ps1
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE: wif-poc-dev-builds
+          INSTALLER: TwingateWindowsInstaller.dev.2026.345.3881.exe
+          WIF_NETWORK: ${{ secrets.WIF_NETWORK }}
+          WIF_SERVICE_ACCOUNT_ID: ${{ secrets.WIF_SERVICE_ACCOUNT_ID }}
+          WIF_RESOURCE: ${{ secrets.WIF_RESOURCE }}
