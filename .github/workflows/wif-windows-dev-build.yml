@@ -20,7 +20,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE: wif-poc-dev-builds
-          INSTALLER: TwingateWindowsInstaller.dev.2026.345.3881.exe
+          INSTALLER: TwingateWindowsInstaller.dev.2026.345.3893.exe
           WIF_NETWORK: ${{ secrets.WIF_NETWORK }}
           WIF_SERVICE_ACCOUNT_ID: ${{ secrets.WIF_SERVICE_ACCOUNT_ID }}
           WIF_RESOURCE: ${{ secrets.WIF_RESOURCE }}
